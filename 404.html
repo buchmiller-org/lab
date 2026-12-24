@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Not Found — The Lab</title>
+  <script>
+    const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const basePath = isLocal ? '/' : '/lab/';
+    document.write('<base href="' + basePath + '">');
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+
+<body>
+  <div class="page" style="text-align: center; padding-top: 96px;">
+    <h1 style="font-size: 3rem; margin-bottom: 12px;">404</h1>
+    <p class="subtitle" style="margin: 0 auto 28px;">That prototype or sketch could not be found.</p>
+    <a href="./" class="back-link" style="font-size: 1rem;">← Back to The Lab</a>
+  </div>
+</body>
+
+</html>
