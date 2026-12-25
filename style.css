@@ -1,36 +1,31 @@
-/* The Lab — Clean Neutral Index Styles */
+/* The Lab — Clean Slate/Teal Index Styles */
 
 :root {
   --bg: #f8fafc;
   --surface: #ffffff;
+  --surface-hover: #fcfdff;
   --border: #e2e8f0;
   --border-hover: #94a3b8;
   --text: #0f172a;
   --text-muted: #475569;
+  --text-soft: #64748b;
   --accent: #0f766e;
-  --badge-proto-bg: #e0f2fe;
-  --badge-proto-text: #0369a1;
-  --badge-sketch-bg: #fef3c7;
-  --badge-sketch-text: #92400e;
-  --badge-cat-bg: #f1f5f9;
-  --badge-cat-text: #475569;
+
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0f172a;
     --surface: #1e293b;
+    --surface-hover: #243247;
     --border: #334155;
     --border-hover: #64748b;
     --text: #f8fafc;
     --text-muted: #94a3b8;
+    --text-soft: #7c8ea6;
     --accent: #2dd4bf;
-    --badge-proto-bg: rgba(56, 189, 248, 0.16);
-    --badge-proto-text: #7dd3fc;
-    --badge-sketch-bg: rgba(251, 191, 36, 0.16);
-    --badge-sketch-text: #fcd34d;
-    --badge-cat-bg: rgba(148, 163, 184, 0.14);
-    --badge-cat-text: #cbd5e1;
   }
 }
 
@@ -43,21 +38,22 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  max-width: 980px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 32px 24px 64px;
+  padding: 36px 24px 64px;
 }
 
 .top-nav {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .back-link {
@@ -76,11 +72,13 @@ body {
 }
 
 .site-header {
-  margin-bottom: 36px;
+  padding-bottom: 28px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header h1 {
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.8vw, 2.3rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   margin-bottom: 8px;
@@ -88,14 +86,14 @@ body {
 
 .subtitle {
   color: var(--text-muted);
-  font-size: 1.05rem;
-  max-width: 62ch;
+  font-size: 1.02rem;
+  max-width: 60ch;
 }
 
 .prototype-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 14px;
 }
 
 .prototype-card {
@@ -103,64 +101,58 @@ body {
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
+  border-radius: 10px;
+  padding: 18px 20px;
   text-decoration: none;
   color: inherit;
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .prototype-card:hover {
-  transform: translateY(-2px);
   border-color: var(--border-hover);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  background: var(--surface-hover);
 }
 
-.prototype-card__meta {
+.prototype-card__head {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.badge {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.badge--prototype {
-  background: var(--badge-proto-bg);
-  color: var(--badge-proto-text);
-}
-
-.badge--sketch {
-  background: var(--badge-sketch-bg);
-  color: var(--badge-sketch-text);
-}
-
-.badge--category {
-  background: var(--badge-cat-bg);
-  color: var(--badge-cat-text);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
 }
 
 .prototype-card__title {
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 650;
-  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+}
+
+.prototype-card__arrow {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.prototype-card:hover .prototype-card__arrow {
+  transform: translateX(3px);
+  color: var(--accent);
 }
 
 .prototype-card__desc {
   color: var(--text-muted);
-  font-size: 0.92rem;
-  margin-bottom: 18px;
+  font-size: 0.9rem;
   flex-grow: 1;
 }
 
-.prototype-card__cta {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--accent);
+.prototype-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-soft);
 }
